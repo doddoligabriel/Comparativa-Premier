@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reserva Premier — Análisis Comparativo</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0d14;--card:#161b27;--border:#222a3a;--subtle:#1c2335;
+  --accent:#e8c547;--blue:#5b8def;--green:#3ecf8e;--red:#f06060;--purple:#a78bfa;
+  --text:#dde4f0;--muted:#5a6480;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+
+/* TOP BAR */
+.topbar{background:#0d1220;border-bottom:1px solid var(--border);padding:0 28px;display:flex;align-items:stretch;position:sticky;top:0;z-index:100;}
+.brand{display:flex;align-items:center;gap:12px;padding:14px 0;margin-right:28px;border-right:1px solid var(--border);padding-right:22px;}
+.brand-mark{width:36px;height:36px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:14px;color:#0b0d14;}
+.brand-name{font-family:'Syne',sans-serif;font-weight:700;font-size:15px;}
+.brand-sub{font-size:10px;color:var(--muted);font-family:'DM Mono',monospace;margin-top:1px;}
+.nav-tabs{display:flex;align-items:stretch;}
+.nav-tab{padding:0 20px;display:flex;align-items:center;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;transition:all .18s;white-space:nowrap;}
+.nav-tab:hover{color:var(--text);}
+.nav-tab.active{color:var(--accent);border-bottom-color:var(--accent);}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:24px;padding:10px 0;}
+.hstat{text-align:right;}
+.hstat-v{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--accent);}
+.hstat-l{font-size:10px;color:var(--muted);}
+
+/* PAGES */
+.page{padding:24px 28px;}
+
+/* ── OVERVIEW PAGE ── */
+.ov-banner{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px 26px;margin-bottom:20px;display:flex;gap:32px;align-items:center;flex-wrap:wrap;}
+.ov-banner-title{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;flex:1;}
+.ov-banner-sub{font-size:12px;color:var(--muted);margin-top:4px;}
+.ov-kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:20px;}
+.ov-col{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;position:relative;overflow:hidden;}
+.ov-col::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.ov-col.depas::before{background:linear-gradient(90deg,var(--blue),var(--purple));}
+.ov-col.casas::before{background:linear-gradient(90deg,var(--accent),var(--green));}
+.ov-col-title{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:10px;}
+.tipo-pill{font-size:10px;font-family:'DM Mono',monospace;padding:3px 9px;border-radius:5px;font-weight:600;}
+.tipo-pill.depas{background:rgba(91,141,239,.15);color:var(--blue);border:1px solid rgba(91,141,239,.3);}
+.tipo-pill.casas{background:rgba(232,197,71,.15);color:var(--accent);border:1px solid rgba(232,197,71,.3);}
+.ov-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+.ov-metric{background:var(--subtle);border-radius:9px;padding:12px 14px;}
+.ov-metric-v{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;}
+.ov-metric-v.green{color:var(--green);}
+.ov-metric-v.blue{color:var(--blue);}
+.ov-metric-v.accent{color:var(--accent);}
+.ov-metric-l{font-size:10px;color:var(--muted);margin-top:3px;}
+
+.proto-cards-row{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap;}
+.proto-mini{background:var(--subtle);border-radius:9px;padding:12px 14px;flex:1;min-width:120px;cursor:pointer;border:1px solid transparent;transition:all .18s;}
+.proto-mini:hover{border-color:var(--accent);}
+.proto-mini-mts{font-family:'Syne',sans-serif;font-size:16px;font-weight:700;}
+.proto-mini-util{font-size:12px;color:var(--green);font-family:'DM Mono',monospace;margin-top:3px;}
+.proto-mini-u{font-size:10px;color:var(--muted);margin-top:2px;}
+
+/* ── SOLVER PAGE ── */
+.tipo-tabs{display:flex;gap:8px;margin-bottom:18px;}
+.tipo-tab{padding:9px 20px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--muted);transition:all .18s;font-family:'DM Mono',monospace;}
+.tipo-tab:hover{color:var(--text);}
+.tipo-tab.active-depas{background:var(--blue);color:#fff;border-color:var(--blue);}
+.tipo-tab.active-casas{background:var(--accent);color:#0b0d14;border-color:var(--accent);}
+
+.proto-tabs-row{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap;}
+.proto-tab{padding:8px 16px;border-radius:9px;font-size:13px;font-weight:500;cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--muted);transition:all .18s;font-family:'DM Mono',monospace;}
+.proto-tab:hover{color:var(--text);}
+.proto-tab.active{font-weight:700;}
+.proto-tab.active.depas{background:var(--blue);color:#fff;border-color:var(--blue);}
+.proto-tab.active.casas{background:var(--accent);color:#0b0d14;border-color:var(--accent);}
+
+.solver-hdr{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 24px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;}
+.solver-hdr-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;}
+.solver-hdr-sub{font-size:12px;color:var(--muted);margin-top:3px;}
+.reset-btn{background:var(--subtle);border:1px solid var(--border);border-radius:9px;padding:9px 16px;font-size:12px;color:var(--text);cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .2s;font-family:'DM Sans',sans-serif;}
+.reset-btn:hover{background:var(--accent);color:#0b0d14;border-color:var(--accent);}
+
+.solver-wrap{display:grid;grid-template-columns:320px 1fr;gap:18px;}
+@media(max-width:860px){.solver-wrap{grid-template-columns:1fr;}}
+
+/* DIALS */
+.dials-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;}
+.dials-hdr{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:7px;}
+.dial-block{margin-bottom:18px;}
+.dial-label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;font-family:'DM Mono',monospace;margin-bottom:5px;}
+.dial-display{font-family:'Syne',sans-serif;font-size:21px;font-weight:700;margin-bottom:3px;}
+.dial-display .cur{font-size:12px;color:var(--muted);font-weight:400;}
+.dial-delta{font-size:11px;font-family:'DM Mono',monospace;margin-bottom:7px;min-height:15px;}
+.dial-delta.neutral{color:var(--muted);}
+.dial-delta.better{color:var(--green);}
+.dial-delta.worse{color:var(--red);}
+.slider{-webkit-appearance:none;width:100%;height:4px;border-radius:4px;background:var(--subtle);outline:none;cursor:pointer;}
+.slider.depas::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--blue);cursor:pointer;border:3px solid var(--card);box-shadow:0 0 0 1px var(--blue);transition:transform .1s;}
+.slider.casas::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--accent);cursor:pointer;border:3px solid var(--card);box-shadow:0 0 0 1px var(--accent);transition:transform .1s;}
+.slider::-webkit-slider-thumb:hover{transform:scale(1.2);}
+.slider-range{display:flex;justify-content:space-between;margin-top:4px;font-size:9px;color:var(--muted);font-family:'DM Mono',monospace;}
+.divider{height:1px;background:var(--border);margin:16px 0;}
+.fixed-note{background:var(--subtle);border-radius:8px;padding:10px 12px;font-size:10px;font-family:'DM Mono',monospace;color:var(--muted);display:flex;gap:8px;align-items:flex-start;margin-top:8px;}
+.fixed-note-icon{font-size:13px;flex-shrink:0;}
+.scenario-box{background:var(--subtle);border:1px solid var(--border);border-radius:9px;padding:10px 13px;display:flex;align-items:center;gap:9px;font-size:11px;font-family:'DM Mono',monospace;margin-top:18px;}
+.sdot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.sdot.base{background:var(--muted);}
+.sdot.better{background:var(--green);}
+.sdot.worse{background:var(--red);}
+.s-right{margin-left:auto;color:var(--muted);}
+
+/* RESULTS */
+.results-col{display:flex;flex-direction:column;gap:13px;}
+.kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;}
+.kpi{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px 16px;}
+.kpi.hi-depas{border-color:rgba(91,141,239,.4);}
+.kpi.hi-casas{border-color:rgba(232,197,71,.4);}
+.kpi.ok{border-color:rgba(62,207,142,.25);}
+.kpi-l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;font-family:'DM Mono',monospace;margin-bottom:6px;}
+.kpi-v{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;transition:color .3s;}
+.kpi-v.accent{color:var(--accent);}
+.kpi-v.blue{color:var(--blue);}
+.kpi-v.green{color:var(--green);}
+.kpi-v.red{color:var(--red);}
+.kpi-s{font-size:10px;color:var(--muted);margin-top:2px;font-family:'DM Mono',monospace;}
+
+.wf-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px 20px;}
+.wf-title{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;font-family:'DM Mono',monospace;margin-bottom:14px;}
+.wf-row{display:flex;align-items:center;gap:9px;margin-bottom:8px;}
+.wf-lbl{font-size:11px;color:var(--muted);width:200px;flex-shrink:0;}
+.wf-track{flex:1;height:16px;background:var(--subtle);border-radius:3px;overflow:hidden;}
+.wf-bar{height:100%;border-radius:3px;transition:width .4s ease;}
+.wf-bar.edif{background:linear-gradient(90deg,#5b8def,#3a6fd8);}
+.wf-bar.isr{background:linear-gradient(90deg,#f97316,#ea580c);}
+.wf-bar.urb{background:linear-gradient(90deg,#8b5cf6,#6d44d6);}
+.wf-bar.terr{background:linear-gradient(90deg,#f59e0b,#d97706);}
+.wf-bar.ops{background:linear-gradient(90deg,#6b7280,#4b5563);}
+.wf-bar.fin{background:linear-gradient(90deg,#ec4899,#be185d);}
+.wf-bar.util{background:linear-gradient(90deg,#3ecf8e,#2ab57c);}
+.wf-bar.neg{background:linear-gradient(90deg,#f06060,#d94444);}
+.wf-val{font-family:'DM Mono',monospace;font-size:11px;width:86px;text-align:right;flex-shrink:0;}
+.wf-pct{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);width:42px;text-align:right;flex-shrink:0;}
+.wf-sep{height:1px;background:var(--border);margin:8px 0;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <div class="brand-mark">RP</div>
+    <div>
+      <div class="brand-name">Reserva Premier</div>
+      <div class="brand-sub">ANÁLISIS COMPARATIVO · DEPAS vs CASAS</div>
+    </div>
+  </div>
+  <div class="nav-tabs">
+    <div class="nav-tab active" id="tab-overview" onclick="goPage('overview')">📊 Resumen</div>
+    <div class="nav-tab" id="tab-solver" onclick="goPage('solver')">🎛️ Solver</div>
+  </div>
+  <div class="topbar-right">
+    <div class="hstat"><div class="hstat-v" id="hdr-depas-margen">—</div><div class="hstat-l">Margen DEPAS</div></div>
+    <div class="hstat"><div class="hstat-v" id="hdr-casas-margen">—</div><div class="hstat-l">Margen CASAS</div></div>
+    <div class="hstat"><div class="hstat-v" id="hdr-total">—</div><div class="hstat-l">Utilidad Total</div></div>
+  </div>
+</div>
+
+<!-- OVERVIEW PAGE -->
+<div id="page-overview" class="page">
+  <div class="ov-banner">
+    <div>
+      <div class="ov-banner-title">Reserva Premier — Comparativa de Rentabilidad</div>
+      <div class="ov-banner-sub">Cierre Estático · 4 prototipos DEPAS · 2 prototipos CASAS</div>
+    </div>
+  </div>
+  <div class="ov-kpis">
+    <!-- DEPAS col -->
+    <div class="ov-col depas">
+      <div class="ov-col-title">Departamentos <span class="tipo-pill depas">DEPAS</span></div>
+      <div class="ov-metrics" id="ov-depas-metrics"></div>
+      <div class="proto-cards-row" id="ov-depas-protos"></div>
+    </div>
+    <!-- CASAS col -->
+    <div class="ov-col casas">
+      <div class="ov-col-title">Casas <span class="tipo-pill casas">CASAS</span></div>
+      <div class="ov-metrics" id="ov-casas-metrics"></div>
+      <div class="proto-cards-row" id="ov-casas-protos"></div>
+    </div>
+  </div>
+</div>
+
+<!-- SOLVER PAGE -->
+<div id="page-solver" class="page" style="display:none">
+  <div class="tipo-tabs">
+    <div class="tipo-tab active-depas" id="ttab-depas" onclick="setTipo('DEPAS')">🏢 Departamentos</div>
+    <div class="tipo-tab" id="ttab-casas" onclick="setTipo('CASAS')">🏠 Casas</div>
+  </div>
+  <div class="proto-tabs-row" id="proto-tabs"></div>
+  <div class="solver-hdr">
+    <div>
+      <div class="solver-hdr-title" id="solver-title">—</div>
+      <div class="solver-hdr-sub" id="solver-sub">—</div>
+    </div>
+    <button class="reset-btn" onclick="resetProto()">↺ Reset a valores originales</button>
+  </div>
+  <div class="solver-wrap">
+    <!-- DIALS -->
+    <div class="dials-card">
+      <div class="dials-hdr">🎛️ Solver de Escenarios</div>
+
+      <div class="dial-block">
+        <div class="dial-label">Precio de Lista ($/unidad)</div>
+        <div class="dial-display"><span class="cur">$</span><span id="disp-precio">—</span></div>
+        <div class="dial-delta neutral" id="delta-precio">valor base</div>
+        <input type="range" class="slider depas" id="sl-precio" min="0" max="100" value="50" oninput="recalc()">
+        <div class="slider-range"><span id="rng-precio-min">—</span><span style="color:var(--muted)">base ±30%</span><span id="rng-precio-max">—</span></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="dial-block">
+        <div class="dial-label">Directos Ejercidos — Edificación ($/m²)</div>
+        <div class="dial-display"><span class="cur">$</span><span id="disp-edif">—</span></div>
+        <div class="dial-delta neutral" id="delta-edif">valor base</div>
+        <input type="range" class="slider depas" id="sl-edif" min="0" max="100" value="50" oninput="recalc()">
+        <div class="slider-range"><span id="rng-edif-min">—</span><span style="color:var(--muted)">base ±30%</span><span id="rng-edif-max">—</span></div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="dial-block">
+        <div class="dial-label">Directos Ejercidos — Urbanización ($/m²)</div>
+        <div class="dial-display"><span class="cur">$</span><span id="disp-urb">—</span></div>
+        <div class="dial-delta neutral" id="delta-urb">valor base</div>
+        <input type="range" class="slider depas" id="sl-urb" min="0" max="100" value="50" oninput="recalc()">
+        <div class="slider-range"><span id="rng-urb-min">—</span><span style="color:var(--muted)">base ±30%</span><span id="rng-urb-max">—</span></div>
+      </div>
+
+      <div class="fixed-note">
+        <span class="fixed-note-icon">🔒</span>
+        <span>Costos fijos sobre precio de venta:<br>
+          Terreno vendible: <strong id="terr-pct-label">—</strong>% · Admon: 8.6% · Venta: 4.0% · Financiero: 5.0%<br>
+          Se recalculan automáticamente al mover el precio.
+        </span>
+      </div>
+
+      <div class="scenario-box">
+        <div class="sdot base" id="sdot"></div>
+        <div id="s-text">Escenario Base — sin cambios</div>
+        <div class="s-right" id="s-right"></div>
+      </div>
+    </div>
+
+    <!-- RESULTS -->
+    <div class="results-col">
+      <div class="kpi-grid">
+        <div class="kpi hi-depas" id="kpi-util-wrap">
+          <div class="kpi-l">Utilidad Antes ISR</div>
+          <div class="kpi-v accent" id="kv-util">—</div>
+          <div class="kpi-s" id="ks-util">—</div>
+        </div>
+        <div class="kpi ok">
+          <div class="kpi-l">Precio de Lista</div>
+          <div class="kpi-v green" id="kv-precio">—</div>
+          <div class="kpi-s" id="ks-precio">—</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-l">Costo Total / Casa</div>
+          <div class="kpi-v" id="kv-costo">—</div>
+          <div class="kpi-s">antes de ISR-PTU</div>
+        </div>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-l">Total Edificación</div>
+          <div class="kpi-v" id="kv-edif">—</div>
+          <div class="kpi-s" id="ks-edif">—</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-l">Urbanización / Lote</div>
+          <div class="kpi-v" id="kv-urb">—</div>
+          <div class="kpi-s" id="ks-urb">—</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-l">Terreno Vendible</div>
+          <div class="kpi-v" id="kv-terr">—</div>
+          <div class="kpi-s" id="ks-terr">—</div>
+        </div>
+      </div>
+      <div class="wf-card">
+        <div class="wf-title">Desglose de costos vs. precio de lista</div>
+        <div id="wf-rows"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+//  DATA — Verificado contra Excel (COMPARATIVA_ESTATICO.xlsx)
+//
+//  Fórmula exacta del Excel:
+//  terreno        = precio_lista × terreno_pct   (% fijo, no cambia)
+//  costo_ventas   = tot_edif + isr_casa + urb_lote + terreno
+//  antes_fin      = costo_ventas + gastos_admon + gastos_venta
+//  costo_total    = antes_fin + costo_fin
+//  utilidad       = precio_lista − costo_total
+//
+//  Variables ajustables: precio_lista, dir_edif, dir_urb
+//  Variable fija:        terreno_pct (% del precio)
+// ═══════════════════════════════════════════════════════════════
+const DATA = {
+  DEPAS: [
+    { mts2:82,  units:166, mts2_terr:125,
+      precio_lista:2300000,
+      dir_edif:6500, edif_fijos:787,        // np=517 + tram=150 + ind=120
+      dir_urb:1600,  urb_fijos:755.479,     // infra=245.479 + np=250 + tram=200 + ind=60
+      isr_casa:9840, terreno_pct:0.18,
+      utilidad_orig:579391, util_pct_orig:0.2519 },
+    { mts2:90,  units:164, mts2_terr:125,
+      precio_lista:2500000,
+      dir_edif:6500, edif_fijos:787,
+      dir_urb:1600,  urb_fijos:755.479,
+      isr_casa:10800, terreno_pct:0.18,
+      utilidad_orig:648935, util_pct_orig:0.2596 },
+    { mts2:130, units:84,  mts2_terr:125,
+      precio_lista:3000000,
+      dir_edif:6500, edif_fijos:787,
+      dir_urb:1600,  urb_fijos:755.479,
+      isr_casa:15600, terreno_pct:0.18,
+      utilidad_orig:674655, util_pct_orig:0.2249 },
+    { mts2:113, units:84,  mts2_terr:125,
+      precio_lista:2900000,
+      dir_edif:6500, edif_fijos:787,
+      dir_urb:1600,  urb_fijos:755.479,
+      isr_casa:13560, terreno_pct:0.18,
+      utilidad_orig:736174, util_pct_orig:0.2539 }
+  ],
+  CASAS: [
+    { mts2:178, units:129, mts2_terr:119,
+      precio_lista:4100000,
+      dir_edif:5755.05,  edif_fijos:856.80,  // np=542.85 + tram=181.65 + ind=132.30
+      dir_urb:1358.70,   urb_fijos:927.90,   // infra=384 + np=262.5 + tram=212.10 + ind=69.30
+      isr_casa:22428, terreno_pct:0.23,
+      utilidad_orig:963957, util_pct_orig:0.2351 },
+    { mts2:148, units:129, mts2_terr:119,
+      precio_lista:3700000,
+      dir_edif:5705.427, edif_fijos:927.318, // np=590.625 + tram=214.473 + ind=122.22
+      dir_urb:1426.95,   urb_fijos:955.20,   // infra=384 + np=276.15 + tram=222.60 + ind=72.45
+      isr_casa:18648, terreno_pct:0.23,
+      utilidad_orig:914030, util_pct_orig:0.2470 }
+  ]
+};
+
+// ═══════════════════════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════════════════════
+let curTipo     = 'DEPAS';
+let curIdx      = 0;
+let prevPage    = 'overview';
+const slPos     = {};
+
+// ═══════════════════════════════════════════════════════════════
+//  HELPERS
+// ═══════════════════════════════════════════════════════════════
+function n(v,d=0){ if(v==null||isNaN(v)) return '—'; return v.toLocaleString('es-MX',{minimumFractionDigits:d,maximumFractionDigits:d}); }
+function fm(v){ if(v==null) return '—'; let a=Math.abs(v); if(a>=1e6) return '$'+(v/1e6).toFixed(2)+'M'; return '$'+n(v); }
+function pct(v){ return (v*100).toFixed(1)+'%'; }
+
+// ═══════════════════════════════════════════════════════════════
+//  COST MODEL
+//  Los dials ajustan directamente:
+//    - edif_m2  (Fila 13 "Costo de Edificación m²") × mts2 = tot_edif
+//    - urb_m2   (Fila 23 "Costo de Urbanización m²") × mts2_terr = urb_lote
+//    - precio_lista
+//  terreno = precio × terreno_pct  (% fijo — se recalcula con precio)
+//  costo_ventas = tot_edif + isr + urb_lote + terreno
+//  antes_fin    = costo_ventas + admon + venta
+//  costo_total  = antes_fin + fin
+//  utilidad     = precio - costo_total
+// ═══════════════════════════════════════════════════════════════
+function calcCosts(p, newPrecio, newDirEdif, newDirUrb) {
+  const edif_m2      = newDirEdif + p.edif_fijos;          // F13: dir + fijos
+  const tot_edif     = edif_m2    * p.mts2;
+  const urb_m2       = newDirUrb  + p.urb_fijos;           // F23: dir + fijos
+  const new_urb      = urb_m2     * p.mts2_terr;
+  const terreno      = newPrecio  * p.terreno_pct;          // % fijo
+  const isr          = p.isr_casa;
+  const gastos_admon = newPrecio  * 0.086;                  // 8.6% fijo
+  const gastos_venta = newPrecio  * 0.04;                   // 4.0% fijo
+  const costo_fin    = newPrecio  * 0.05;                   // 5.0% fijo
+  const costo_ventas = tot_edif + isr + new_urb + terreno;
+  const antes_fin    = costo_ventas + gastos_admon + gastos_venta;
+  const costo_total  = antes_fin + costo_fin;
+  const utilidad     = newPrecio - costo_total;
+  const util_pct     = newPrecio > 0 ? utilidad / newPrecio : 0;
+  return { edif_m2, tot_edif, urb_m2, new_urb, terreno, isr,
+           gastos_admon, gastos_venta, costo_fin,
+           costo_ventas, antes_fin, costo_total, utilidad, util_pct };
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  NAVIGATION
+// ═══════════════════════════════════════════════════════════════
+function goPage(name) {
+  ['overview','solver'].forEach(p => {
+    document.getElementById('page-'+p).style.display = p===name ? '' : 'none';
+  });
+  document.getElementById('tab-overview').classList.toggle('active', name==='overview');
+  document.getElementById('tab-solver').classList.toggle('active', name==='solver');
+  if (name === 'solver') refreshSolverUI();
+}
+
+function openSolverFor(tipo, idx) {
+  curTipo = tipo; curIdx = idx;
+  goPage('solver');
+  setTipo(tipo, false);
+  loadProto(idx);
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  TIPO SWITCH
+// ═══════════════════════════════════════════════════════════════
+function setTipo(tipo, resetIdx=true) {
+  curTipo = tipo;
+  if (resetIdx) curIdx = 0;
+  // Update tipo tab styles
+  document.getElementById('ttab-depas').className = 'tipo-tab' + (tipo==='DEPAS' ? ' active-depas' : '');
+  document.getElementById('ttab-casas').className = 'tipo-tab' + (tipo==='CASAS' ? ' active-casas' : '');
+  // Update slider color class
+  ['sl-precio','sl-edif','sl-urb'].forEach(id => {
+    const sl = document.getElementById(id);
+    sl.className = 'slider ' + (tipo==='DEPAS' ? 'depas' : 'casas');
+  });
+  buildProtoTabs();
+  loadProto(curIdx);
+}
+
+function refreshSolverUI() {
+  setTipo(curTipo, false);
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  PROTO TABS
+// ═══════════════════════════════════════════════════════════════
+function buildProtoTabs() {
+  const protos = DATA[curTipo];
+  document.getElementById('proto-tabs').innerHTML = protos.map((p,i) => `
+    <div class="proto-tab${i===curIdx?' active '+curTipo.toLowerCase():''}" id="ptab-${i}" onclick="clickTab(${i})">
+      ${p.mts2} m²
+    </div>`).join('');
+}
+
+function clickTab(idx) {
+  curIdx = idx;
+  document.querySelectorAll('.proto-tab').forEach(t => t.classList.remove('active','depas','casas'));
+  const el = document.getElementById('ptab-'+idx);
+  el.classList.add('active', curTipo.toLowerCase());
+  loadProto(idx);
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  LOAD PROTO
+// ═══════════════════════════════════════════════════════════════
+function loadProto(idx) {
+  const p   = DATA[curTipo][idx];
+  const key = curTipo+'|'+idx;
+  if (!slPos[key]) slPos[key] = {precio:50, edif:50, urb:50};
+  setSl('sl-precio','disp-precio','rng-precio-min','rng-precio-max', p.precio_lista, slPos[key].precio);
+  setSl('sl-edif',  'disp-edif',  'rng-edif-min',  'rng-edif-max',  p.dir_edif,     slPos[key].edif);
+  setSl('sl-urb',   'disp-urb',   'rng-urb-min',   'rng-urb-max',   p.dir_urb,      slPos[key].urb);
+
+  // Update header
+  const tipo_label = curTipo === 'DEPAS' ? 'Departamento' : 'Casa';
+  document.getElementById('solver-title').textContent = `${tipo_label} ${p.mts2} m²`;
+  document.getElementById('solver-sub').textContent = `${n(p.units)} unidades · ${p.mts2_terr} m² terreno · Terreno fijo: ${(p.terreno_pct*100).toFixed(0)}% del precio`;
+
+  // Terreno pct note
+  document.getElementById('terr-pct-label').textContent = (p.terreno_pct*100).toFixed(0);
+
+  // KPI highlight color
+  const hiClass = curTipo==='DEPAS' ? 'hi-depas' : 'hi-casas';
+  document.getElementById('kpi-util-wrap').className = 'kpi '+hiClass;
+
+  recalc();
+}
+
+function setSl(slId, dispId, minId, maxId, base, pos) {
+  const sl = document.getElementById(slId);
+  sl.dataset.base = base; sl.value = pos;
+  document.getElementById(minId).textContent = '$'+n(base*0.70);
+  document.getElementById(maxId).textContent = '$'+n(base*1.30);
+  document.getElementById(dispId).textContent = n(slVal(sl));
+}
+
+function slVal(sl) {
+  const base = parseFloat(sl.dataset.base), t = parseFloat(sl.value)/100;
+  return base * (0.70 + t * 0.60);
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  RECALCULATE
+// ═══════════════════════════════════════════════════════════════
+function recalc() {
+  const p   = DATA[curTipo][curIdx];
+  const slP = document.getElementById('sl-precio');
+  const slE = document.getElementById('sl-edif');
+  const slU = document.getElementById('sl-urb');
+  const newP = slVal(slP), newE = slVal(slE), newU = slVal(slU);
+
+  document.getElementById('disp-precio').textContent = n(newP);
+  document.getElementById('disp-edif').textContent   = n(newE);
+  document.getElementById('disp-urb').textContent    = n(newU);
+
+  const key = curTipo+'|'+curIdx;
+  slPos[key] = {precio:parseFloat(slP.value), edif:parseFloat(slE.value), urb:parseFloat(slU.value)};
+
+  const dP = newP - p.precio_lista, dE = newE - p.dir_edif, dU = newU - p.dir_urb;
+  setDelta('delta-precio', dP, p.precio_lista, true);
+  setDelta('delta-edif',   dE, p.dir_edif,    false);
+  setDelta('delta-urb',    dU, p.dir_urb,     false);
+
+  const c = calcCosts(p, newP, newE, newU);
+
+  // KPIs
+  const uEl = document.getElementById('kv-util');
+  uEl.textContent = '$'+n(c.utilidad);
+  uEl.className   = 'kpi-v '+(c.utilidad>=0?(curTipo==='DEPAS'?'blue':'accent'):'red');
+  document.getElementById('ks-util').textContent = pct(c.util_pct)+' del precio · Base: '+pct(p.util_pct_orig);
+  document.getElementById('kv-precio').textContent = '$'+n(newP);
+  document.getElementById('ks-precio').textContent = 'Base: $'+n(p.precio_lista);
+  document.getElementById('kv-costo').textContent  = '$'+n(c.costo_total);
+  document.getElementById('kv-edif').textContent   = '$'+n(c.tot_edif);
+  document.getElementById('ks-edif').textContent   = pct(c.tot_edif/newP)+' · Costo m²: $'+n(c.edif_m2);
+  document.getElementById('kv-urb').textContent    = '$'+n(c.new_urb);
+  document.getElementById('ks-urb').textContent    = pct(c.new_urb/newP)+' · Costo m²: $'+n(c.urb_m2,2);
+  document.getElementById('kv-terr').textContent   = '$'+n(c.terreno);
+  document.getElementById('ks-terr').textContent   = pct(p.terreno_pct)+' fijo del precio';
+
+  // Scenario
+  const isBase = Math.abs(dP)<1 && Math.abs(dE)<1 && Math.abs(dU)<1;
+  const sdot=document.getElementById('sdot'), st=document.getElementById('s-text'), sr=document.getElementById('s-right');
+  if (isBase){ sdot.className='sdot base'; st.textContent='Escenario Base — sin cambios'; sr.textContent=''; }
+  else if (c.utilidad > p.utilidad_orig){ sdot.className='sdot better'; st.textContent='Escenario Optimista'; sr.textContent='+$'+n(c.utilidad-p.utilidad_orig)+' vs base'; }
+  else { sdot.className='sdot worse'; st.textContent='Escenario Adverso'; sr.textContent='-$'+n(p.utilidad_orig-c.utilidad)+' vs base'; }
+
+  buildWF(newP, c.tot_edif, c.isr, c.new_urb, c.terreno, c.gastos_admon, c.gastos_venta, c.costo_fin, c.utilidad);
+}
+
+function setDelta(elId, delta, base, isPrecio) {
+  const el = document.getElementById(elId);
+  if (Math.abs(delta)<0.5){ el.textContent='valor base'; el.className='dial-delta neutral'; return; }
+  const sign = delta>0?'+':'';
+  el.textContent = sign+'$'+n(delta)+' ('+sign+(delta/base*100).toFixed(1)+'%)';
+  el.className = 'dial-delta '+(isPrecio?(delta>0?'better':'worse'):(delta>0?'worse':'better'));
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  WATERFALL
+// ═══════════════════════════════════════════════════════════════
+function buildWF(precio, edif, isr, urb, terr, admon, venta, fin, util) {
+  const rows = [
+    {l:'Precio de Lista',            v:precio, c:'util'},
+    {l:'Total Edificación',          v:edif,   c:'edif'},
+    {l:'ISR / IMSS Contratistas',    v:isr,    c:'isr'},
+    {l:'Urbanización / Lote',        v:urb,    c:'urb'},
+    {l:'Terreno Vendible (% fijo)',  v:terr,   c:'terr'},
+    {l:'Gastos Administración',      v:admon,  c:'ops'},
+    {l:'Gastos de Venta',            v:venta,  c:'ops'},
+    {l:'Costo Financiero',           v:fin,    c:'fin'},
+  ];
+  let html = rows.map(r => {
+    const w = precio>0 ? Math.min(100, Math.abs(r.v)/precio*100) : 0;
+    return `<div class="wf-row">
+      <div class="wf-lbl">${r.l}</div>
+      <div class="wf-track"><div class="wf-bar ${r.c}" style="width:${w.toFixed(1)}%"></div></div>
+      <div class="wf-val">$${n(r.v)}</div>
+      <div class="wf-pct">${precio>0?pct(r.v/precio):'—'}</div>
+    </div>`;
+  }).join('');
+  html += '<div class="wf-sep"></div>';
+  const uw = precio>0 ? Math.min(100, Math.abs(util)/precio*100) : 0;
+  html += `<div class="wf-row">
+    <div class="wf-lbl" style="font-weight:600;color:var(--text)">UTILIDAD ANTES ISR-PTU</div>
+    <div class="wf-track"><div class="wf-bar ${util>=0?'util':'neg'}" style="width:${uw.toFixed(1)}%"></div></div>
+    <div class="wf-val" style="color:${util>=0?'var(--green)':'var(--red)'}">$${n(util)}</div>
+    <div class="wf-pct" style="color:${util>=0?'var(--green)':'var(--red)'}">${precio>0?pct(util/precio):'—'}</div>
+  </div>`;
+  document.getElementById('wf-rows').innerHTML = html;
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  RESET
+// ═══════════════════════════════════════════════════════════════
+function resetProto() {
+  slPos[curTipo+'|'+curIdx] = {precio:50, edif:50, urb:50};
+  loadProto(curIdx);
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  BUILD OVERVIEW
+// ═══════════════════════════════════════════════════════════════
+function buildOverview() {
+  ['DEPAS','CASAS'].forEach(tipo => {
+    const protos = DATA[tipo];
+    const totalU = protos.reduce((s,p)=>s+(p.units||0),0);
+    const totalUtil = protos.reduce((s,p)=>s+p.utilidad_orig*(p.units||0),0);
+    const totalRev  = protos.reduce((s,p)=>s+p.precio_lista*(p.units||0),0);
+    const avgM = protos.map(p=>p.util_pct_orig).reduce((a,b)=>a+b,0)/protos.length;
+
+    const t = tipo.toLowerCase();
+    document.getElementById('ov-'+t+'-metrics').innerHTML = `
+      <div class="ov-metric"><div class="ov-metric-v ${t==='depas'?'blue':'accent'}">${pct(avgM)}</div><div class="ov-metric-l">Margen Promedio</div></div>
+      <div class="ov-metric"><div class="ov-metric-v green">${fm(totalUtil)}</div><div class="ov-metric-l">Utilidad Total</div></div>
+      <div class="ov-metric"><div class="ov-metric-v">${n(totalU)}</div><div class="ov-metric-l">Unidades</div></div>`;
+
+    document.getElementById('ov-'+t+'-protos').innerHTML = protos.map((p,i) => `
+      <div class="proto-mini" onclick="openSolverFor('${tipo}',${i})">
+        <div class="proto-mini-mts">${p.mts2} m²</div>
+        <div class="proto-mini-util">${pct(p.util_pct_orig)}</div>
+        <div class="proto-mini-u">${n(p.units)} unids · $${n(p.precio_lista/1e6,2)}M</div>
+      </div>`).join('');
+  });
+
+  // Header stats
+  const allProtos = [...DATA.DEPAS, ...DATA.CASAS];
+  const totUtil   = allProtos.reduce((s,p)=>s+p.utilidad_orig*(p.units||0),0);
+  const depasAvg  = DATA.DEPAS.map(p=>p.util_pct_orig).reduce((a,b)=>a+b,0)/DATA.DEPAS.length;
+  const casasAvg  = DATA.CASAS.map(p=>p.util_pct_orig).reduce((a,b)=>a+b,0)/DATA.CASAS.length;
+  document.getElementById('hdr-depas-margen').textContent = pct(depasAvg);
+  document.getElementById('hdr-casas-margen').textContent = pct(casasAvg);
+  document.getElementById('hdr-total').textContent        = fm(totUtil);
+}
+
+// ═══════════════════════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════════════════════
+buildOverview();
+document.getElementById('page-overview').style.display = '';
+document.getElementById('page-solver').style.display   = 'none';
+</script>
+</body>
+</html>
